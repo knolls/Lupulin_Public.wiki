@@ -1,20 +1,7 @@
 #How to use
 
-Navigate to the directory with the lupulin.py file, it is always in the \src\lupulin\lupulin directory:
-
-**Linux**
-
-* \home\yourUserName\git\lupulin\lupulin
-
-**Windows**
-
-* C:\Users\ "yourUserName" \src\lupulin\lupulin  (if you installed in an user cmd)
-* C:windows\system32\src\lupulin (if you installed in an admin cmd)
-
-**Mac**
-
-* There will be /src/lupulin/lupulin/ folders in the directory you ran the `pip install -e git+https://github.com/cdwlabs/lupulin.git#egg=lupulin` in the terminal.
-
+First you must activate the virtual environment for python:
+*source venv/bin/activate
 
 To Run python lupulin.py in the command prompt/terminal with the desired arguments. Below is good examples to start from. Below the examples give you explanations of the arguments you can use.
 
