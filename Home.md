@@ -2,7 +2,7 @@
 
 First you must activate the virtual environment for python:
 
-*source venv/bin/activate
+`source venv/bin/activate`
 
 To Run python lupulin.py in the command prompt/terminal with the desired arguments. Below is good examples to start from. Below the examples give you explanations of the arguments you can use.
 
