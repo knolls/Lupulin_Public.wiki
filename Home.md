@@ -57,28 +57,6 @@ Using --threads=<numberOfthreads> will cause commands to run multiple instances 
 
 ---
 
-#### Backup
-
-* `backupIos <IpFile> (--ssh | --telnet | --snmp) ( <user> <password> | --encryptedCredentials ) [--communityString=<string> --tftp=<tftpIp>] `
-
-This Module will back up all configs for devices listed in the IpFile(this is a csv)
-
-The IpFile should be a csv that looks like the following:
-
-| [Ip of Device]| 
-| ------------- |
-| 192.168.1.10  |
-| 10.1.3.5      | 
-| 10.10.1.2     | 
-
-If you are doing backup via TFTP its a little less self explaintory below is an example of how it would look:
-
-backupIos BackupIPs.csv --snmp ciscoUser ciscoPass --communityString 3xamp13Str1ng -tftp 10.1.1.20
-
-The communityString is 3xamp13Str1ng and the tftp 10.1.1.20 is the IP of the your local TFTP server.
-
----
-
 #### Network Crawls and Graphing
 
 * `crawl <seed> (--ssh | --telnet | --snmp) [ <user> <password> | --encryptedCredentials ] ( --eigrp | --cdp )`
@@ -92,70 +70,8 @@ This will make a html file with the graph. Links are sized based on interface sp
 
 ![Graph Example](http://i.imgur.com/9uHPd0O.png)
 
----
-
-#### Arp to Mac Mappings
-
-* `arpToMac <ip> <macCommand> (--ssh | --telnet ) ( <user> <password> | --encryptedCredentials )`
-
-This module will take in an IP,the sh mac command, username, and password and create a arpToMac.csv file.
-
-* `arpToMacFiles <arpFile> <macFile>`
-
-	This module will take in a 2 csv's(sh arp, and sh mac address table) that you have parsed by hand
-        and will combined them.
-
-   **ARP CSV:**             
-
-|      [IP]       |       [MAC]      |    [Vlan]   |
-| :-------------- |:-----------------|:------------| 
-| 172.16.1.1      | 426f.a06d.c3f7   | Vlan100     |
-| 172.16.1.10     | 3239.6130.6437   | Vlan4       |
-
-  **MAC CSV:**
-
-|      [Vlan]     |       [MAC]      |[Address Type]| [Interface] |
-| :-------------- |:-----------------|:-------------|:------------| 
-| 172.16.1.1      | 426f.a06d.c3f7   | Dynamic      | Fa0/20      |
-| 172.16.1.10     | 3239.6130.6437   | Dynamic      | Fa0/16      | 
-
----
-
-#### Misc
-
-*  `generalParse <parseFile> <parseWord>`
-
-	Takes in a text file to parse, and the parameter to parse on. generalParse will 
-	search through the file and fine any line with the parameter and make 
-	a separate file called with.txt, with only the lines containing the parameter, 
-	and another filecalled without.txt, with only the lines without the parameter.
-	Example: -genP fileToParse.txt whatToParseOn
-
-* `7decrypt <encryptedPassword>`
-
-Will decrypt cisco type 7 passwords! If you want to be confused go look at the code on how this is done.
-
-
-* `conflicts <networksFile>`
-
-Given a csv file with networks it will return what networks overlap. The files is written into logs and is called conflicts.
-
-
-| [IP]  |     [Subnet]    |     
-| :-------------- |:-----------------| 
-| 10.1.1.0          | 24|
-| 10.2.1.0 | 255.255.255.0| 
-| 10.1.1.128 | 25|   
 
 ##Examples
-
-The following will run lupulin to backup IOS devices that are listed in ipList.csv. Lupulin will login using ssh and user1 as the username, password1 as the password:
-
-
-
-    python lupulin.py backupIos BackupIPs.csv --ssh ciscoUser ciscoPass
-
-
 
 The following will run lupulin to run commands that are listed for each ip in ipAndCommands.csv. Lupulin will login using telnet and user1 as the username, password1 as the password:
 
@@ -187,57 +103,6 @@ The following will run lupulin on the seed IP address to start a CDP crawl:
 
     python lupulin.py crawl 10.1.1.1 --ssh ciscoUser ciscoPass --cdp
 
-
-The following will run lupulin on the seed IP address to start a eigrp proccess crawl:
-
-
-
-    python lupulin.py crawl 10.1.1.1 --ssh ciscoUser ciscoPass --eigrp
-    *only works with ssh currently
-
-
-The following will run lupulin on the a list IP address from the BackupIPs.csv file to start a SNMP Backup:
-
-
-
-    python lupulin.py backupIos BackupIPs.csv --snmp ciscoUser ciscoPass --communityString 3xamp13Str1ng -tftp 10.1.1.20
-
-
-The following will run lupulin on the an IP and sh mac table command(make sure to use quotes) and will map the ARP table to the MAC table:
-
-
-
-    python lupulin.py arpToMac 10.0.100.2 "sh mac address-table" --ssh ciscoUser ciscoPass
-
-
-The following will run lupulin on an ArpFile and a Mac CSVs and combined them:
-
-
-
-    python lupulin.py arpToMacFiles arp.csv mac.csv
-
-
-The follwing can be used to run a general parse on file.txt, parsing on the word "HELLO":
-
-
-
-    python lupulin.py generalParse GenPExample.txt HELLO
-
-
-
-
-The follwing can be used to decrypt cisco type 7 passwords:
-
-
-
-    python lupulin.py 7decrypt asfdh32rh2kjfnukhfsoias32oihb
-
-
-The follwing can be used to compare all the networks in a file to see what ones overlap:
-
-
-
-    python lupulin.py conflicts networks.csv`
 
 ---
 
